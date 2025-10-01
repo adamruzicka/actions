@@ -98,7 +98,7 @@ jobs:
         node: ${{ fromJson(needs.setup_matrix.outputs.matrix).node }}
         postgresql: ${{ fromJson(needs.setup_matrix.outputs.matrix).postgresql }}
         task:
-          - 'test:${{ inputs.plugin }}'
+          - 'test:${{ inputs.plugin }} TESTOPTS=-v'
           - 'db:seed'
           - 'plugin:assets:precompile[${{ inputs.plugin }}] RAILS_ENV=production DATABASE_URL=nulldb://nohost'
         include: ${{ fromJson(needs.setup_matrix.outputs.matrix).include }}
